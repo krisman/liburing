@@ -1669,6 +1669,14 @@ IOURINGINLINE void io_uring_prep_pipe(struct io_uring_sqe *sqe, int *fds,
 	sqe->pipe_flags = (__u32) pipe_flags;
 }
 
+IOURINGINLINE void io_uring_prep_mmap(struct io_uring_sqe *sqe, int fd,
+				      struct io_uring_mmap_desc *descs,
+				      int nr_maps, int flags)
+{
+	io_uring_prep_rw(IORING_OP_MMAP, sqe, fd, descs, nr_maps, 0);
+	sqe->mmap_flags = flags;
+}
+
 /* setup pipe directly into the fixed file table */
 IOURINGINLINE void io_uring_prep_pipe_direct(struct io_uring_sqe *sqe, int *fds,
 					     int pipe_flags,

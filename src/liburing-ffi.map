@@ -264,4 +264,6 @@ LIBURING_2.13 {
 LIBURING_2.14 {
 	global:
 		io_uring_register_task_restrictions;
+		io_uring_prep_mmap;
+
 } LIBURING_2.13;
