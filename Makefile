@@ -13,6 +13,7 @@ all:
 	@$(MAKE) -C src
 	@$(MAKE) -C test
 	@$(MAKE) -C examples
+	@$(MAKE) -C man
 
 library:
 	@$(MAKE) -C src

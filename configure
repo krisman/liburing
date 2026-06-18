@@ -531,6 +531,14 @@ if test "$has_clang" = "yes" && test "$has_bpftool" = "yes" && test "$has_bpf_cl
 fi
 
 #############################################################################
+# check for pandoc
+
+if ! has pandoc ; then
+	fatal "pandoc is needed for manpages generation"
+fi
+print_config "pandoc" "yes"
+
+#############################################################################
 liburing_nolibc="no"
 if test "$use_libc" != "yes"; then
 
